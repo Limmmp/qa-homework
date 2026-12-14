@@ -22,7 +22,7 @@
 
 - **Параметризованный тест:** `tests/search.spec.js` → «запрос «…»: число карточек равно счётчику «Найдено»». Данные — [`data/catalog-data.js`](https://github.com/Limmmp/qa-homework/blob/hw07-university-pom/07-university-pom/data/catalog-data.js): `searchQueries` = «экономика», «дизайн», «юриспруденция» (3 набора); `noResultQueries` = бессмысленная строка и строка из 200 символов (2 набора). Каждый набор — отдельная строка в отчёте: видно, какой ввод сломался.
 - **CI — подключён:** [`.github/workflows/playwright.yml`](https://github.com/Limmmp/qa-homework/blob/hw07-university-pom/.github/workflows/playwright.yml). Пайплайн: **триггер** `push` в `main` / `pull_request` (только при изменениях в `07-university-pom/`) и ручной запуск → **checkout** → **Node 22** с кэшем npm → **`npm ci`** → **`npx playwright install --with-deps chromium`** → **`npx playwright test`** → **публикация HTML-отчёта** артефактом `playwright-report` (хранится 14 дней, загружается даже при падении тестов).
-- **Результат CI:** CI_RESULT_PLACEHOLDER
+- **Результат CI:** ✅ [прогон в GitHub Actions](https://github.com/Limmmp/qa-homework/actions/runs/49311302286) на `ubuntu-latest` (PR #3): **8 passed** за 36,4 с, джоб 1 мин 8 с; HTML-отчёт приложен артефактом `playwright-report`. Сайт ВШЭ открывается и с зарубежных раннеров GitHub — набор действительно запускается без нас.
 
 ## Гипотезы для темы 6: что может сломаться после релиза и как узнать
 
