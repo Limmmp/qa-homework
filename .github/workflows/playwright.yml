@@ -1,0 +1,42 @@
+name: Playwright — набор с Page Object (07)
+
+on:
+  push:
+    branches: [main]
+    paths: ['07-university-pom/**', '.github/workflows/playwright.yml']
+  pull_request:
+    paths: ['07-university-pom/**', '.github/workflows/playwright.yml']
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: 07-university-pom
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: 07-university-pom/package-lock.json
+
+      - name: Установка зависимостей
+        run: npm ci
+
+      - name: Установка Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Прогон тестов
+        run: npx playwright test
+
+      - name: Публикация HTML-отчёта
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: 07-university-pom/playwright-report/
+          retention-days: 14
